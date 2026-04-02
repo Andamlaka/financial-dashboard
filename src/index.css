@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply m-0 min-h-dvh font-sans text-slate-800 bg-slate-50;
+  }
+  body.dark {
+    @apply text-slate-100 bg-slate-950;
+  }
+}
