@@ -73,14 +73,14 @@ export function TransactionModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-4 sm:items-center"
+      className="fixed inset-0 z-[100] flex cursor-pointer items-end justify-center bg-slate-900/40 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-[2px] sm:items-center sm:pb-4 dark:bg-slate-950/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
       onClick={() => dispatch(closeModal())}
     >
       <div
-        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+        className="w-full max-w-md cursor-default rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/[0.04] dark:border-slate-700 dark:bg-slate-900 dark:shadow-none dark:ring-white/[0.06]"
         onClick={(e) => e.stopPropagation()}
       >
         <h2 id="modal-title" className="text-lg font-semibold text-slate-900 dark:text-white">

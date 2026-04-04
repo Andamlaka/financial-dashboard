@@ -30,19 +30,19 @@ export function TransactionsSection() {
   }
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/50">
+    <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.06),0_8px_24px_-6px_rgba(15,23,42,0.05)] ring-1 ring-slate-900/[0.03] sm:p-5 dark:border-slate-800 dark:bg-slate-900/50 dark:shadow-none dark:ring-white/[0.04]">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="min-w-0">
           <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Transactions</h2>
-          <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
             Filter, sort, and search your activity
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
           <button
             type="button"
             onClick={handleExport}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 shadow-sm ring-1 ring-slate-900/[0.03] transition hover:border-slate-300 hover:bg-slate-50 touch-manipulation sm:w-auto sm:py-2 dark:border-slate-700 dark:bg-slate-900 dark:ring-0 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             Export CSV
           </button>
@@ -50,7 +50,7 @@ export function TransactionsSection() {
             <button
               type="button"
               onClick={() => dispatch(openModal(null))}
-              className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-emerald-700"
+              className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-2.5 text-sm font-medium text-white shadow-md shadow-emerald-600/25 transition hover:from-emerald-500 hover:to-teal-500 touch-manipulation sm:w-auto sm:py-2 dark:shadow-emerald-900/30"
             >
               Add transaction
             </button>
@@ -66,7 +66,7 @@ export function TransactionsSection() {
             value={filters.search}
             onChange={(e) => dispatch(setSearch(e.target.value))}
             placeholder="Category, note, amount…"
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm ring-1 ring-slate-900/[0.03] transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 dark:border-slate-700 dark:bg-slate-950 dark:ring-0 dark:text-slate-100"
           />
         </label>
         <label className="flex min-w-[120px] flex-col gap-1 text-xs font-medium text-slate-600 dark:text-slate-400">
@@ -74,7 +74,7 @@ export function TransactionsSection() {
           <select
             value={filters.typeFilter}
             onChange={(e) => dispatch(setTypeFilter(e.target.value))}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-sm shadow-sm ring-1 ring-slate-900/[0.03] dark:border-slate-700 dark:bg-slate-950 dark:ring-0 dark:text-slate-100"
           >
             <option value="all">All</option>
             <option value="income">Income</option>
@@ -101,7 +101,7 @@ export function TransactionsSection() {
           <select
             value={filters.sortBy}
             onChange={(e) => dispatch(setSortBy(e.target.value))}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-sm shadow-sm ring-1 ring-slate-900/[0.03] dark:border-slate-700 dark:bg-slate-950 dark:ring-0 dark:text-slate-100"
           >
             <option value="date-desc">Date (newest)</option>
             <option value="date-asc">Date (oldest)</option>
@@ -112,13 +112,16 @@ export function TransactionsSection() {
         <button
           type="button"
           onClick={() => dispatch(resetFilters())}
-          className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="rounded-xl border border-slate-200/90 px-3 py-2 text-sm text-slate-600 shadow-sm ring-1 ring-slate-900/[0.03] transition hover:border-slate-300 hover:bg-white dark:border-slate-700 dark:ring-0 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           Reset filters
         </button>
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+      <p className="mt-2 text-xs text-slate-500 md:hidden dark:text-slate-500">
+        Swipe sideways to see all columns.
+      </p>
+      <div className="mt-2 overflow-x-auto rounded-xl border border-slate-200/80 bg-slate-50/30 shadow-inner shadow-slate-200/40 [-webkit-overflow-scrolling:touch] dark:border-slate-800 dark:bg-transparent dark:shadow-none md:mt-4">
         {allRows.length === 0 ? (
           <p className="p-8 text-center text-sm text-slate-500">
             No transactions yet. {isAdmin ? 'Add your first one above.' : 'Switch to Admin to add data.'}
@@ -129,7 +132,7 @@ export function TransactionsSection() {
           </p>
         ) : (
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-900/80 dark:text-slate-400">
+            <thead className="bg-gradient-to-b from-slate-100/90 to-slate-50/80 text-xs uppercase tracking-wide text-slate-600 dark:from-slate-900/80 dark:to-slate-900/80 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-3 font-medium">Date</th>
                 <th className="px-4 py-3 font-medium">Amount</th>
@@ -139,9 +142,12 @@ export function TransactionsSection() {
                 {isAdmin && <th className="px-4 py-3 font-medium text-right">Actions</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100/90 bg-white dark:divide-slate-800 dark:bg-transparent">
               {rows.map((t) => (
-                <tr key={t.id} className="bg-white dark:bg-slate-950/40">
+                <tr
+                  key={t.id}
+                  className="bg-white transition hover:bg-emerald-50/40 dark:bg-slate-950/40 dark:hover:bg-slate-900/50"
+                >
                   <td className="whitespace-nowrap px-4 py-3 tabular-nums text-slate-700 dark:text-slate-300">
                     {t.date}
                   </td>

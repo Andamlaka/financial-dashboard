@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Manual toggle: default v4 `dark:` follows OS only; this ties it to `.dark` on an ancestor */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
 }
@@ -9,9 +12,37 @@
     @apply antialiased;
   }
   body {
-    @apply m-0 min-h-dvh font-sans text-slate-800 bg-slate-50;
+    @apply m-0 min-h-dvh font-sans text-slate-800;
+    background-color: #fafaf9;
+    background-image: radial-gradient(
+      ellipse 100% 55% at 50% -12%,
+      rgb(209 250 229 / 0.45),
+      transparent 52%
+    );
   }
-  body.dark {
+  html.dark body {
+    background-image: none;
     @apply text-slate-100 bg-slate-950;
+  }
+
+  /* Interactive controls: clear pointer affordance */
+  button:not(:disabled),
+  [type='button']:not(:disabled),
+  [type='submit']:not(:disabled),
+  [type='reset']:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  select {
+    cursor: pointer;
+  }
+  input[type='radio'],
+  input[type='checkbox'] {
+    cursor: pointer;
+  }
+  label:has(select) {
+    cursor: pointer;
   }
 }

@@ -9,7 +9,7 @@ export function SpendingBreakdownChart() {
   const empty = !data.length
 
   return (
-    <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/50">
+    <section className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.06),0_8px_24px_-6px_rgba(15,23,42,0.05)] ring-1 ring-slate-900/[0.03] sm:p-5 dark:border-slate-800 dark:bg-slate-900/50 dark:shadow-none dark:ring-white/[0.04]">
       <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Spending by category</h2>
       <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Expense totals across all time</p>
       <div className="mt-4 h-64 w-full min-w-0">

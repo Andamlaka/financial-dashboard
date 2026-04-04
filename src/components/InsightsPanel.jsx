@@ -42,16 +42,16 @@ export function InsightsPanel() {
   ]
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/50">
+    <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.06),0_8px_24px_-6px_rgba(15,23,42,0.05)] ring-1 ring-slate-900/[0.03] sm:p-5 dark:border-slate-800 dark:bg-slate-900/50 dark:shadow-none dark:ring-white/[0.04]">
       <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Insights</h2>
-      <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
         Quick observations from your data
       </p>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2">
         {items.map((item) => (
           <li
             key={item.title}
-            className="rounded-xl border border-slate-100 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/80"
+            className="rounded-xl border border-slate-100/90 bg-gradient-to-br from-white to-slate-50/90 p-4 shadow-sm shadow-slate-200/40 ring-1 ring-slate-900/5 dark:border-slate-800 dark:from-slate-900/90 dark:to-slate-900/70 dark:shadow-none dark:ring-white/5"
           >
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
               {item.title}

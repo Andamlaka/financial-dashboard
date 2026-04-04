@@ -25,10 +25,10 @@ store.subscribe(() => {
   if (darkMode !== lastDark) {
     lastDark = darkMode
     persistDarkMode(darkMode)
-    document.body.classList.toggle('dark', darkMode)
+    document.documentElement.classList.toggle('dark', darkMode)
   }
 })
 
 if (typeof document !== 'undefined') {
-  document.body.classList.toggle('dark', store.getState().ui.darkMode)
+  document.documentElement.classList.toggle('dark', store.getState().ui.darkMode)
 }
